@@ -299,8 +299,7 @@ body::before {
   .admin-workspace main .grid-cols-2 { grid-template-columns: minmax(0, 1fr); }
 
   #gallery-lightbox { padding: .5rem; }
-  #gallery-lightbox > button { top: .75rem; }
-  #gallery-lightbox > button:first-of-type { right: .75rem; }
+  #gallery-lightbox > .adventure-lightbox-close { top: .75rem; right: .75rem; }
 }
 
 /* Professional admin shell */
@@ -1243,14 +1242,14 @@ body::before {
   .adventure-photo-card { width: min(320px, calc(100% - 24px)); height: 270px; }
   .adventure-photo-image { height: 209px; }
   .adventure-board-note { right: .55rem; bottom: .55rem; }
-  .adventure-lightbox { inset: 4rem 0 3.8rem; padding: .5rem; }
-  .adventure-lightbox-panel { height: 100%; border-radius: .85rem; }
+  .adventure-lightbox { inset: 4rem 0 3.8rem; padding: .5rem; grid-template-rows: minmax(0, 1fr) auto; }
+  .adventure-lightbox-panel { grid-row: 1 / 3; grid-template-rows: subgrid; height: 100%; border-radius: .85rem; }
   .adventure-lightbox-info { align-items: stretch; flex-direction: column; padding: .8rem; }
   .adventure-lightbox-info a { justify-content: center; }
   .adventure-lightbox-close { top: .8rem; right: .8rem; z-index: 3; }
-  .adventure-lightbox-arrow { top: 44%; width: 2.35rem; height: 2.35rem; z-index: 3; }
+  .adventure-lightbox-arrow { grid-row: 1 / 2; top: 50%; width: 2.35rem; height: 2.35rem; z-index: 3; }
   .adventure-lightbox-arrow.is-left { left: .75rem; }
-.adventure-lightbox-arrow.is-right { right: .75rem; }
+  .adventure-lightbox-arrow.is-right { right: .75rem; }
 }
 
 /* Homepage captain's chart — refined parchment treatment */
