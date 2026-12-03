@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { Language } from '@/lib/types';
 import { translations } from '@/lib/translations';
+import { lightroomPhoto } from '@/lib/photos';
 
 interface AboutSectionProps {
   lang: Language;
@@ -20,8 +21,8 @@ export function AboutSection({ lang }: AboutSectionProps) {
           <div className="lg:col-span-6 relative">
             <div className="relative h-96 sm:h-[480px] rounded-3xl overflow-hidden border-2 border-[#c5a059]/40 shadow-2xl">
               <Image
-                src="/image/WhatsApp%20Image%202026-09-21%20at%208.25.07%20PM.jpeg"
-                alt="Pirates of the Caribbean Zipline Roatan guides and team"
+                src={lightroomPhoto('DSC_0164')}
+                alt={lang === 'es' ? 'Guías y visitantes junto al letrero de bienvenida del canopy' : 'Guides and visitors by the canopy welcome sign'}
                 fill
                 className="object-cover"
                 referrerPolicy="no-referrer"

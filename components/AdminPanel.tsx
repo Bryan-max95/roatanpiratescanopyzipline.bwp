@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { mediaTypes } from '@/lib/media';
+import { homePhoto } from '@/lib/photos';
 import {
   LayoutDashboard,
   Calendar,
@@ -318,7 +319,7 @@ export function AdminPanel({
         id,
         title: { es: files[index].name.replace(/\.[^.]+$/, ''), en: files[index].name.replace(/\.[^.]+$/, '') },
         category: type === 'video' ? 'videos' : 'tirolesas',
-        imageUrl: type === 'video' ? '/image/homeweb.jpeg' : url,
+        imageUrl: type === 'video' ? homePhoto : url,
         ...(type === 'video' ? { videoUrl: url } : {}),
         isFeatured: false,
         type
@@ -1256,6 +1257,7 @@ export function AdminPanel({
                         <option value="plataformas">Plataformas</option>
                         <option value="visitantes">Visitantes</option>
                         <option value="paisajes">Paisajes</option>
+                        <option value="animales">{lang === 'es' ? 'Animales' : 'Wildlife'}</option>
                         <option value="guias">Guías</option>
                         <option value="instalaciones">Instalaciones</option>
                         <option value="videos">Videos</option>

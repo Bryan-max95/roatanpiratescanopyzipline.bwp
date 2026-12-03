@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CheckCircle2, MapPin, Ship, Trees } from 'lucide-react';
 import { createMetadata, siteUrl } from '@/lib/seo';
+import { homePhoto } from '@/lib/photos';
 
 export const metadata = {
   ...createMetadata({
@@ -17,7 +18,7 @@ export default function SpanishLandingPage() {
   return (
     <div lang="es" className="bg-[#070b10] text-white">
       <section className="relative min-h-[76vh] overflow-hidden">
-        <Image src="/image/homeweb.jpeg" alt="Excursión en bote transparente en Roatán, Honduras" fill priority sizes="100vw" className="object-cover" />
+        <Image src={homePhoto} alt="Grupo vestido de piratas bajo el letrero de bienvenida al canopy de Roatán" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#05080c]/95 via-[#071019]/80 to-black/30" />
         <div className="relative mx-auto flex min-h-[76vh] max-w-7xl items-center px-4 py-24 sm:px-6 lg:px-8">
           <div className="max-w-3xl"><p className="eyebrow">Turismo y aventura en Roatán, Honduras</p><h1 className="mt-5 font-heading text-4xl font-bold leading-tight sm:text-6xl">Tirolesa, arrecife y experiencias inolvidables en el Caribe</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">Descubre Roatán con un equipo local: canopy extremo, bote transparente, snorkel, parques de perezosos, playa privada y tours personalizados para pasajeros de crucero.</p><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href="/reservar" className="btn-wine-red rounded-full px-8 py-4 text-center font-bold">Reservar una excursión</Link><Link href="/precios" className="btn-gold-outline rounded-full px-8 py-4 text-center font-bold">Consultar precios</Link></div></div>

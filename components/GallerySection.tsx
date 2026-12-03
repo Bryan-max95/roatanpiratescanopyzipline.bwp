@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, Move, Play, RotateCcw, X } from 'lucide-react';
@@ -24,46 +24,51 @@ export function GallerySection({ lang, gallery }: GallerySectionProps) {
   const [positions, setPositions] = useState<Record<string, PhotoPosition>>({});
   const [activeItemId, setActiveItemId] = useState<string | null>(null);
 
-  const categories = [
-    { key: 'all', label: t.gallery.all },
-    { key: 'tirolesas', label: t.gallery.ziplines },
-    { key: 'plataformas', label: t.gallery.platforms },
-    { key: 'visitantes', label: t.gallery.visitors },
-    { key: 'paisajes', label: t.gallery.landscapes },
-    { key: 'guias', label: t.gallery.guides },
-    { key: 'instalaciones', label: t.gallery.facilities },
-    { key: 'videos', label: t.gallery.videos }
-  ].filter((category) => {
-    if (category.key === 'all') return true;
-    if (category.key === 'videos') return gallery.some((item) => item.type === 'video');
-    return gallery.some((item) => item.category === category.key);
+  const categoryLabels = {
+    all: t.gallery.all,
+    tirolesas: t.gallery.ziplines,
+    plataformas: t.gallery.platforms,
+    visitantes: t.gallery.visitors,
+    paisajes: t.gallery.landscapes,
+    animales: t.gallery.animals,
+    guias: t.gallery.guides,
+    instalaciones: t.gallery.facilities,
+    videos: t.gallery.videos,
+  };
+  const categories = Object.entries(categoryLabels).filter(([key]) => {
+    if (key === 'all') return true;
+    if (key === 'videos') return gallery.some((item) => item.type === 'video');
+    return gallery.some((item) => item.category === key);
   });
 
-  const filteredItems = gallery.filter((item) => {
+  const filteredItems = useMemo(() => gallery.filter((item) => {
     if (selectedCategory === 'all') return true;
     if (selectedCategory === 'videos') return item.type === 'video';
     return item.category === selectedCategory;
-  });
-  const displayedItems = filteredItems.slice(0, visibleCount);
+  }), [gallery, selectedCategory]);
+  const displayedItems = useMemo(() => filteredItems.slice(0, visibleCount), [filteredItems, visibleCount]);
   const activeIndex = activeItemId ? filteredItems.findIndex((item) => item.id === activeItemId) : -1;
   const activeItem = activeIndex >= 0 ? filteredItems[activeIndex] : null;
 
-  const organizePhotos = () => {
+  const organizePhotos = useCallback(() => {
     const board = boardRef.current;
     if (!board) return;
     const width = board.clientWidth;
-    const height = board.clientHeight;
-    const isMobile = width < 640;
-    const cardWidth = isMobile ? Math.min(320, width - 24) : width < 900 ? 230 : 270;
+    const isMobile = window.matchMedia('(max-width: 640px)').matches;
+    const cardWidth = isMobile ? Math.min(320, width - 24) : window.matchMedia('(max-width: 900px)').matches ? 230 : 270;
     const cardHeight = isMobile ? 270 : 215;
     const gapX = isMobile ? 0 : 22;
     const columns = isMobile ? 1 : Math.max(2, Math.floor((width - 36) / (cardWidth + gapX)));
+    const rows = Math.ceil(displayedItems.length / columns);
+    const rowPitch = cardHeight + 18;
+    board.style.minHeight = isMobile ? '' : `max(38rem, ${rows * rowPitch + 18}px)`;
+    const height = board.clientHeight;
+    const rowStep = isMobile ? Math.max(78, (height - cardHeight - 36) / Math.max(1, rows - 1)) : rowPitch;
     const nextPositions: Record<string, PhotoPosition> = {};
 
     displayedItems.forEach((item, index) => {
       const column = index % columns;
       const row = Math.floor(index / columns);
-      const rowStep = isMobile ? Math.max(78, (height - cardHeight - 36) / Math.max(1, displayedItems.length - 1)) : Math.max(138, Math.min(cardHeight + 18, (height - cardHeight - 30) / Math.max(1, Math.ceil(displayedItems.length / columns) - 1)));
       const baseX = isMobile ? (width - cardWidth) / 2 + ((index % 3) - 1) * 10 : 18 + column * (cardWidth + gapX);
       const baseY = 18 + row * rowStep;
       nextPositions[item.id] = {
@@ -75,18 +80,16 @@ export function GallerySection({ lang, gallery }: GallerySectionProps) {
     });
     zIndexRef.current = displayedItems.length + 20;
     setPositions(nextPositions);
-  };
+  }, [displayedItems]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(organizePhotos);
-    const handleResize = () => organizePhotos();
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', organizePhotos);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', organizePhotos);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedCategory, visibleCount, gallery.length]);
+  }, [organizePhotos]);
 
   const bringToFront = (id: string) => {
     zIndexRef.current += 1;
@@ -108,9 +111,8 @@ export function GallerySection({ lang, gallery }: GallerySectionProps) {
     const drag = dragRef.current;
     if (!board || !drag) return;
     const bounds = board.getBoundingClientRect();
-    const isMobile = bounds.width < 640;
-    const cardWidth = isMobile ? Math.min(320, bounds.width - 24) : bounds.width < 900 ? 230 : 270;
-    const cardHeight = isMobile ? 270 : 215;
+    const cardWidth = event.currentTarget.clientWidth;
+    const cardHeight = event.currentTarget.clientHeight;
     const x = Math.max(6, Math.min(bounds.width - cardWidth - 6, event.clientX - bounds.left - drag.offsetX));
     const y = Math.max(6, Math.min(bounds.height - cardHeight - 6, event.clientY - bounds.top - drag.offsetY));
     if (Math.abs(event.clientX - drag.startX) > 5 || Math.abs(event.clientY - drag.startY) > 5) drag.moved = true;
@@ -141,7 +143,7 @@ export function GallerySection({ lang, gallery }: GallerySectionProps) {
   };
 
   useEffect(() => {
-    if (!activeItemId) return;
+    if (!activeItem) return;
     const previousOverflow = document.body.style.overflow;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setActiveItemId(null);
@@ -166,7 +168,7 @@ export function GallerySection({ lang, gallery }: GallerySectionProps) {
       </div>
 
       <div className="adventure-gallery-filters" aria-label={lang === 'es' ? 'Categorías de galería' : 'Gallery categories'}>
-        {categories.map((category) => <button key={category.key} type="button" onClick={() => changeCategory(category.key)} className={selectedCategory === category.key ? 'is-active' : ''}>{category.label}</button>)}
+        {categories.map(([key, label]) => <button key={key} type="button" onClick={() => changeCategory(key)} className={selectedCategory === key ? 'is-active' : ''}>{label}</button>)}
       </div>
 
       <div ref={boardRef} className="adventure-photo-board" style={{ '--gallery-mobile-height': `${Math.max(84, 48 + displayedItems.length * 5.5)}rem` } as React.CSSProperties}>
@@ -182,7 +184,7 @@ export function GallerySection({ lang, gallery }: GallerySectionProps) {
                 {item.type === 'video' && <span className="adventure-video-mark"><Play className="h-4 w-4 fill-current" /></span>}
                 <span className="adventure-expand-mark"><Maximize2 className="h-3.5 w-3.5" /></span>
               </div>
-              <div className="adventure-photo-caption"><span>{item.category}</span><strong>{item.title[lang]}</strong></div>
+              <div className="adventure-photo-caption"><span>{categoryLabels[item.category]}</span><strong>{item.title[lang]}</strong></div>
             </article>
           );
         })}
@@ -200,7 +202,7 @@ export function GallerySection({ lang, gallery }: GallerySectionProps) {
               {activeItem.type === 'video' && activeItem.videoUrl ? <video src={activeItem.videoUrl} controls autoPlay className="h-full w-full object-contain" /> : <Image src={activeItem.imageUrl} alt={activeItem.title[lang]} fill sizes="95vw" className="object-contain" priority referrerPolicy="no-referrer" />}
             </div>
             <div className="adventure-lightbox-info">
-              <div><span>{activeItem.category}</span><h3>{activeItem.title[lang]}</h3><p>{activeIndex + 1} / {filteredItems.length}</p></div>
+              <div><span>{categoryLabels[activeItem.category]}</span><h3>{activeItem.title[lang]}</h3><p>{activeIndex + 1} / {filteredItems.length}</p></div>
               <Link href="/reservar">{lang === 'es' ? 'Quiero vivir esta aventura' : 'I want this adventure'}<ArrowRight className="h-4 w-4" /></Link>
             </div>
           </div>

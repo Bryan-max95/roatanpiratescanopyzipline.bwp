@@ -6,6 +6,7 @@ import { PlayCircle } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { PageHeader } from '@/components/PageHeader';
 import { GallerySection } from '@/components/GallerySection';
+import { homePhoto } from '@/lib/photos';
 
 export default function GaleriaPage() {
   const { lang, gallery } = useAppStore();
@@ -14,7 +15,7 @@ export default function GaleriaPage() {
     ? gallery.filter((item) => item.id !== featuredVideo.id)
     : gallery;
   const ownerStoryVideo = featuredVideo?.videoUrl || '/image/WhatsApp%20Video%202026-09-21%20at%208.25.04%20PM.mp4';
-  const ownerStoryPoster = featuredVideo?.imageUrl || '/image/homeweb.jpeg';
+  const ownerStoryPoster = featuredVideo?.imageUrl || homePhoto;
 
   return (
     <div className="bg-[#070b10] min-h-screen">

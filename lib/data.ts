@@ -1,4 +1,6 @@
 import { TourPackage, PriceTier, GalleryItem, ReviewItem, FaqItem, SiteConfig } from './types';
+import { galleryPhotos } from './gallery-photos';
+import { homePhoto, lightroomPhoto } from './photos';
 
 export const initialSiteConfig: SiteConfig = {
   companyName: 'Pirates of the Caribbean Zipline',
@@ -58,7 +60,7 @@ export const initialTours: TourPackage[] = [
       es: 'Más Popular',
       en: 'Most Popular'
     },
-    imageUrl: '/image/homeweb.jpeg',
+    imageUrl: lightroomPhoto('DSC_0016'),
     stats: {
       ziplines: 9,
       platforms: 14,
@@ -290,43 +292,13 @@ export const initialPrices: PriceTier[] = [
   }
 ];
 
-const localGalleryFiles = [
-  'homeweb.jpeg',
-  ...['1', '2', '3'].map((n) => `WhatsApp Image 2026-09-21 at 8.25.02 PM (${n}).jpeg`),
-  'WhatsApp Image 2026-09-21 at 8.25.03 PM.jpeg',
-  ...['1', '2'].map((n) => `WhatsApp Image 2026-09-21 at 8.25.03 PM (${n}).jpeg`),
-  'WhatsApp Image 2026-09-21 at 8.25.04 PM.jpeg',
-  ...['1', '2'].map((n) => `WhatsApp Image 2026-09-21 at 8.25.04 PM (${n}).jpeg`),
-  'WhatsApp Image 2026-09-21 at 8.25.05 PM.jpeg',
-  ...['1', '2', '3', '4'].map((n) => `WhatsApp Image 2026-09-21 at 8.25.05 PM (${n}).jpeg`),
-  'WhatsApp Image 2026-09-21 at 8.25.06 PM.jpeg',
-  ...['1', '2', '3'].map((n) => `WhatsApp Image 2026-09-21 at 8.25.06 PM (${n}).jpeg`),
-  'WhatsApp Image 2026-09-21 at 8.25.07 PM.jpeg',
-  ...['1', '2', '3', '4'].map((n) => `WhatsApp Image 2026-09-21 at 8.25.07 PM (${n}).jpeg`),
-  'WhatsApp Image 2026-09-21 at 8.25.08 PM.jpeg',
-  ...['1', '2', '3', '4'].map((n) => `WhatsApp Image 2026-09-21 at 8.25.08 PM (${n}).jpeg`),
-  'WhatsApp Image 2026-09-21 at 8.25.09 PM.jpeg',
-  ...['1', '2', '3', '4'].map((n) => `WhatsApp Image 2026-09-21 at 8.25.09 PM (${n}).jpeg`),
-  'WhatsApp Image 2026-09-21 at 8.25.10 PM.jpeg'
-];
-
 export const initialGallery: GalleryItem[] = [
-  ...localGalleryFiles.map((filename, index): GalleryItem => ({
-    id: `local-gallery-${index + 1}`,
-    title: {
-      es: index === 0 ? 'Aventura en bote transparente en Roatán' : `Experiencia auténtica en Roatán · ${index + 1}`,
-      en: index === 0 ? 'Clear boat adventure in Roatan' : `Authentic Roatan experience · ${index + 1}`
-    },
-    category: index < 10 ? 'paisajes' : index < 23 ? 'visitantes' : 'instalaciones',
-    imageUrl: `/image/${encodeURIComponent(filename)}`,
-    isFeatured: index < 12,
-    type: 'image'
-  })),
+  ...galleryPhotos,
   {
     id: 'local-gallery-video',
     title: { es: 'Aventura en movimiento por Roatán', en: 'Roatan adventure in motion' },
     category: 'videos',
-    imageUrl: '/image/homeweb.jpeg',
+    imageUrl: homePhoto,
     videoUrl: '/image/WhatsApp%20Video%202026-09-21%20at%208.25.04%20PM.mp4',
     isFeatured: true,
     type: 'video'

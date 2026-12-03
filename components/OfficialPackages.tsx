@@ -21,6 +21,7 @@ import {
   Waves,
 } from 'lucide-react';
 import { Language, SiteConfig } from '@/lib/types';
+import { lightroomPhoto } from '@/lib/photos';
 
 type LocalizedText = { en: string; es: string };
 
@@ -51,9 +52,8 @@ const packages: TourPackage[] = [
   {
     icon: Trees,
     price: 65,
-    image: '/brand/pirates-logo.png',
-    imageAlt: text('Official Pirates of the Caribbean Zipline emblem', 'Emblema oficial de Pirates of the Caribbean Zipline'),
-    imageMode: 'emblem',
+    image: lightroomPhoto('DSC_0140'),
+    imageAlt: text('Guest riding the zipline with arms outstretched', 'Visitante en la tirolesa con los brazos abiertos'),
     name: text('Pirates Zipline Tour', 'Tour de Tirolesa Pirates'),
     summary: text(
       "One of Roatan's signature adventures: high-speed adrenaline, panoramic jungle views and professional guides who handle the technical details for you.",
@@ -119,8 +119,8 @@ const packages: TourPackage[] = [
   {
     icon: Map,
     price: 40,
-    image: '/image/WhatsApp Image 2026-09-21 at 8.25.04 PM (2).jpeg',
-    imageAlt: text('Guest enjoying a wildlife stop during a private Roatan island tour', 'Visitante disfrutando una parada de vida silvestre durante un tour privado por Roatán'),
+    image: lightroomPhoto('DSC_0098'),
+    imageAlt: text('View of the Roatan coast beyond the treetops', 'Vista de la costa de Roatán desde las copas de los árboles'),
     name: text('Pirates Private Island Tour', 'Tour Privado Pirates por la Isla'),
     summary: text(
       'Explore Roatan with a personal local guide, an air-conditioned vehicle and an itinerary built around your group instead of a crowded tour bus.',
@@ -278,8 +278,8 @@ const packages: TourPackage[] = [
     icon: ShipWheel,
     price: 130,
     fixedPrice: true,
-    image: '/image/WhatsApp Image 2026-09-21 at 8.25.05 PM.jpeg',
-    imageAlt: text('Sloth at the sanctuary included in the Captain’s Special Package', 'Perezoso en el santuario incluido en el Paquete Especial del Capitán'),
+    image: lightroomPhoto('DSC_0152'),
+    imageAlt: text('Guest and guide on a raised zipline platform', 'Visitante y guía en una plataforma elevada de tirolesa'),
     name: text("Captain's Special Package", 'Paquete Especial del Capitán'),
     summary: text(
       'Enjoy a day full of extreme adventure: soar through the jungle on a zipline, visit the monkey and sloth sanctuary, then unwind on one of our beautiful private beaches.',
