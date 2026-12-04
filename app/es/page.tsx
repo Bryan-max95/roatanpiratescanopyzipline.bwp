@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CheckCircle2, MapPin, Ship, Trees } from 'lucide-react';
 import { createMetadata, siteUrl } from '@/lib/seo';
-import { homePhoto } from '@/lib/photos';
+import { ownersPhoto } from '@/lib/photos';
 
 export const metadata = {
   ...createMetadata({
@@ -17,11 +17,18 @@ export const metadata = {
 export default function SpanishLandingPage() {
   return (
     <div lang="es" className="bg-[#070b10] text-white">
-      <section className="relative min-h-[76vh] overflow-hidden">
-        <Image src={homePhoto} alt="Grupo vestido de piratas bajo el letrero de bienvenida al canopy de Roatán" fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#05080c]/95 via-[#071019]/80 to-black/30" />
-        <div className="relative mx-auto flex min-h-[76vh] max-w-7xl items-center px-4 py-24 sm:px-6 lg:px-8">
-          <div className="max-w-3xl"><p className="eyebrow">Turismo y aventura en Roatán, Honduras</p><h1 className="mt-5 font-heading text-4xl font-bold leading-tight sm:text-6xl">Tirolesa, arrecife y experiencias inolvidables en el Caribe</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">Descubre Roatán con un equipo local: canopy extremo, bote transparente, snorkel, parques de perezosos, playa privada y tours personalizados para pasajeros de crucero.</p><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href="/reservar" className="btn-wine-red rounded-full px-8 py-4 text-center font-bold">Reservar una excursión</Link><Link href="/precios" className="btn-gold-outline rounded-full px-8 py-4 text-center font-bold">Consultar precios</Link></div></div>
+      <section className="border-b border-[#c5a059]/20 bg-[#0d1813]">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-12 pt-8 sm:px-6 md:grid-cols-[1.1fr_.9fr] md:gap-12 md:py-12 lg:px-8">
+          <Image
+            src={ownersPhoto.src}
+            alt={ownersPhoto.alt.es}
+            width={ownersPhoto.width}
+            height={ownersPhoto.height}
+            priority
+            sizes="(max-width: 767px) 94vw, 440px"
+            className="mx-auto h-auto max-h-[72svh] w-full max-w-[27.5rem] object-contain md:col-start-2 md:row-start-1"
+          />
+          <div className="max-w-3xl md:col-start-1 md:row-start-1"><p className="eyebrow">Turismo y aventura en Roatán, Honduras</p><h1 className="mt-5 font-heading text-4xl font-bold leading-tight sm:text-6xl">Tirolesa, arrecife y experiencias inolvidables en el Caribe</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">Descubre Roatán con un equipo local: canopy extremo, bote transparente, snorkel, parques de perezosos, playa privada y tours personalizados para pasajeros de crucero.</p><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href="/reservar" className="btn-wine-red rounded-full px-8 py-4 text-center font-bold">Reservar una excursión</Link><Link href="/precios" className="btn-gold-outline rounded-full px-8 py-4 text-center font-bold">Consultar precios</Link></div></div>
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"><div className="grid gap-8 md:grid-cols-3">

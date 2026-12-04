@@ -1,8 +1,19 @@
 import { initialGallery, initialTours } from './data';
+import { retiredGalleryIds, visitorGallery } from './gallery-photos';
 import type { GalleryItem, TourPackage } from './types';
 
 // A saved revision belongs to one collection so editing tours cannot mark the gallery as updated.
 export const photoRevisionPrefix = 'lightroom_photos_v1_';
+export const galleryPhotoRevision = 'gallery_photos_v2';
+
+export function refreshSavedGallery(saved: unknown) {
+  if (!Array.isArray(saved)) return saved;
+  const existingIds = new Set(saved.map((item: GalleryItem) => item.id));
+  return [
+    ...saved.filter((item: GalleryItem) => !retiredGalleryIds.has(item.id)),
+    ...visitorGallery.filter((item) => !existingIds.has(item.id)),
+  ];
+}
 
 const previousPoster = '/image/homeweb.jpeg';
 const previousTourImages: Record<string, string> = {
@@ -38,7 +49,7 @@ function refreshGallery(saved: GalleryItem[]) {
     };
   });
   const poster = initialGallery.find((item) => item.id === 'local-gallery-video')?.imageUrl;
-  const remaining = saved.filter((item) => !currentIds.has(item.id) && !isPreviousGalleryPhoto(item));
+  const remaining = saved.filter((item) => !currentIds.has(item.id) && !retiredGalleryIds.has(item.id) && !isPreviousGalleryPhoto(item));
   return [...photos, ...remaining.map((item) => (
     item.type === 'video' && item.imageUrl === previousPoster && poster ? { ...item, imageUrl: poster } : item
   ))];

@@ -1,21 +1,15 @@
 'use client';
 
-import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { PlayCircle } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { PageHeader } from '@/components/PageHeader';
 import { GallerySection } from '@/components/GallerySection';
-import { homePhoto } from '@/lib/photos';
+import { ownersPhoto } from '@/lib/photos';
 
 export default function GaleriaPage() {
   const { lang, gallery } = useAppStore();
-  const featuredVideo = gallery.find((item) => item.type === 'video' && item.videoUrl);
-  const galleryItems = featuredVideo
-    ? gallery.filter((item) => item.id !== featuredVideo.id)
-    : gallery;
-  const ownerStoryVideo = featuredVideo?.videoUrl || '/image/WhatsApp%20Video%202026-09-21%20at%208.25.04%20PM.mp4';
-  const ownerStoryPoster = featuredVideo?.imageUrl || homePhoto;
+  const galleryItems = gallery.filter((item) => item.id !== 'local-gallery-video');
 
   return (
     <div className="bg-[#070b10] min-h-screen">
@@ -25,13 +19,13 @@ export default function GaleriaPage() {
         badge={lang === 'es' ? 'Recuerdos de Aventura' : 'Adventure Memories'}
         title={
           lang === 'es'
-            ? 'Galería de Fotos y Videos'
-            : 'Photo & Video Gallery'
+            ? 'Galería de fotos'
+            : 'Photo gallery'
         }
         subtitle={
           lang === 'es'
-            ? 'Explora momentos reales de nuestros visitantes, vuelos sobre la selva, aventuras en el arrecife y la belleza natural de Roatán.'
-            : 'Explore real guest moments, flights above the jungle, reef adventures and the natural beauty of Roatan.'
+            ? 'Conoce a los dueños del canopy y recorre el parque en fotos, desde las plataformas hasta los encuentros con animales.'
+            : 'Meet the owners and explore the park in photos, from the treetop platforms to encounters with island wildlife.'
         }
         breadcrumbs={[
           {
@@ -40,39 +34,38 @@ export default function GaleriaPage() {
         ]}
       />
 
-      {/* Featured owner story */}
-      <section className="border-b border-[#c5a059]/20 bg-[#090f16] py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-7 text-center sm:mb-9">
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-[#c5a059]">
-              <PlayCircle className="h-4 w-4" />
-              {lang === 'es' ? 'Historia de la propietaria' : "The owner's story"}
-            </span>
-            <h2 className="mx-auto mt-3 max-w-3xl font-heading text-3xl font-bold leading-tight text-white sm:text-4xl">
-              {lang === 'es' ? 'La historia detrás de nuestro canopy' : 'The story behind our canopy'}
+      <section aria-labelledby="owners-story" className="border-b border-[#c5a059]/20 bg-[#0c1518] py-9 sm:py-14">
+        <div className="mx-auto grid max-w-5xl items-center gap-7 px-5 sm:px-8 md:grid-cols-[.85fr_1.15fr] md:gap-14">
+          <div className="md:col-start-2 md:row-start-1">
+            <p className="eyebrow">{lang === 'es' ? 'Nuestra historia' : 'Our story'}</p>
+            <h2 id="owners-story" className="mt-3 font-heading text-3xl font-bold leading-tight text-white sm:text-4xl">
+              {lang === 'es' ? 'Los dueños del canopy' : 'The owners behind the canopy'}
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-gray-300 sm:text-base">
+            <p className="mt-5 max-w-lg text-base leading-7 text-gray-300">
               {lang === 'es'
-                ? 'Conoce de primera mano cómo nació Pirates of the Caribbean Zipline y la visión que convirtió este canopy en una experiencia especial de Roatán.'
-                : 'Hear how Pirates of the Caribbean Zipline began and discover the vision behind this special Roatan canopy experience.'}
+                ? 'Los dueños de Pirates Canopy & Zipline querían compartir una vista distinta de Roatán, desde las copas de sus árboles. El recorrido empieza bajo el letrero de bienvenida donde posan en esta foto.'
+                : 'The owners of Pirates Canopy & Zipline wanted to share a different view of Roatan from the treetops. The tour begins beneath the welcome sign where they stand in this photograph.'}
             </p>
+            <p className="mt-3 max-w-lg text-base leading-7 text-gray-300">
+              {lang === 'es'
+                ? 'Hoy, guías de la isla acompañan a los visitantes de plataforma en plataforma. Desde lo alto del bosque se alcanza a ver el Caribe.'
+                : 'Today, island guides accompany visitors from platform to platform. From high in the forest, the trees open up to a view of the Caribbean.'}
+            </p>
+            <a href="#galeria" className="mt-6 inline-block font-semibold text-[#e8c56c] underline decoration-[#c5a059]/60 underline-offset-4">
+              {lang === 'es' ? 'Ver las fotos del parque' : 'View the park photos'}
+            </a>
           </div>
-
-          <div className="overflow-hidden rounded-2xl border border-[#c5a059]/35 bg-black shadow-[0_24px_70px_rgba(0,0,0,.35)] sm:rounded-3xl">
-            <video
-              src={ownerStoryVideo}
-              poster={ownerStoryPoster}
-              controls
-              playsInline
-              preload="metadata"
-              className="aspect-video w-full bg-black object-contain"
-              aria-label={lang === 'es' ? 'Video de la historia del canopy narrada por la propietaria' : 'Video of the canopy story told by the owner'}
-            />
-          </div>
+          <Image
+            src={ownersPhoto.src}
+            alt={ownersPhoto.alt[lang]}
+            width={ownersPhoto.width}
+            height={ownersPhoto.height}
+            sizes="(max-width: 440px) 90vw, 365px"
+            className="mx-auto block h-auto w-full max-w-[23rem] rounded-lg border border-[#c5a059]/35 md:col-start-1 md:row-start-1"
+          />
         </div>
       </section>
 
-      {/* Main Photo & Video Gallery with Fullscreen Lightbox */}
       <GallerySection
         lang={lang}
         gallery={galleryItems}

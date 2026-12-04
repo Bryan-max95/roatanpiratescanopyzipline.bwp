@@ -62,6 +62,11 @@ const lightroomEntries: PhotoEntry[] = [
   ['DSC_0231', 'visitantes', 'Un retrato de tres visitantes en el pabellón', 'A portrait of three visitors inside the pavilion'],
 ];
 
+export const retiredGalleryIds = new Set([
+  'DSC_0090', 'DSC_0016', 'DSC_0005', 'DSC_0017', 'DSC_0021', 'DSC_0072', 'DSC_0076',
+  'DSC_0164', 'DSC_0184', 'DSC_0194', 'DSC_0217', 'DSC_0223', 'DSC_0231',
+].map((stem) => `lightroom-${stem}`));
+
 export const lightroomGallery: GalleryItem[] = lightroomEntries.map(([stem, category, es, en], index) => ({
   id: `lightroom-${stem}`,
   title: { es, en },
@@ -98,6 +103,25 @@ export const wildlifeGallery: GalleryItem[] = [
   },
 ];
 
+const visitorEntries: PhotoEntry[] = [
+  ['sloth-visit', 'animales', 'Una niña con sombrero pirata junto a un perezoso', 'A girl in a pirate hat beside a sloth'],
+  ['guinea-pig-enclosure', 'animales', 'Un visitante junto a un grupo de cobayas', 'A visitor beside a group of guinea pigs'],
+  ['zipline-visitors', 'visitantes', 'Dos visitantes con cascos y arneses frente al paisaje de Roatán', 'Two visitors in helmets and harnesses with a view of Roatan'],
+  ['guinea-pig-visit', 'animales', 'Una niña con sombrero pirata sostiene una cobaya', 'A girl in a pirate hat holds a guinea pig'],
+  ['capuchin-visit', 'animales', 'Una visitante con sombrero pirata observa a dos monos capuchinos', 'A visitor in a pirate hat looks at two capuchin monkeys'],
+  ['scarlet-macaw-visit', 'animales', 'Una niña alimenta a una guacamaya roja', 'A girl feeds a scarlet macaw'],
+  ['cruise-port-welcome', 'guias', 'Bienvenida de Pirates junto al crucero en el puerto', 'A Pirates welcome beside a cruise ship at the port'],
+];
+
+export const visitorGallery = visitorEntries.map<GalleryItem>(([stem, category, es, en]) => ({
+  id: `gallery-${stem}`,
+  title: { es, en },
+  category,
+  imageUrl: `/image/gallery/${stem}.jpg`,
+  isFeatured: false,
+  type: 'image',
+}));
+
 export const galleryPhotos: GalleryItem[] = [
   ...lightroomGallery.slice(0, 3),
   wildlifeGallery[0],
@@ -106,4 +130,4 @@ export const galleryPhotos: GalleryItem[] = [
   ...lightroomGallery.slice(6, 9),
   wildlifeGallery[2],
   ...lightroomGallery.slice(9),
-];
+].filter((item) => !retiredGalleryIds.has(item.id)).concat(visitorGallery);

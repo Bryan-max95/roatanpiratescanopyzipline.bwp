@@ -27,6 +27,77 @@
 
 html { scroll-behavior: smooth; }
 
+.canopy-hero {
+  position: relative;
+  margin-top: 1.3125rem;
+  overflow: hidden;
+  background: #101b15;
+  border-bottom: 1px solid #796139;
+}
+.canopy-hero-inner {
+  --portrait-height: calc(100svh - 9rem);
+  position: relative;
+  max-width: calc(var(--portrait-height) * .76);
+  margin-inline: auto;
+  overflow: hidden;
+}
+.canopy-hero-portrait {
+  display: block;
+  width: 130%;
+  max-width: none;
+  margin-inline: -5% -25%;
+  height: auto;
+  max-height: var(--portrait-height);
+  object-fit: cover;
+  object-position: center 10%;
+}
+.canopy-hero-wordmark {
+  position: absolute;
+  top: clamp(.5rem, 2vw, 1rem);
+  left: clamp(.75rem, 4vw, 1.5rem);
+  width: min(55%, 16rem);
+  height: auto;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,.8));
+}
+@media (min-width: 640px) {
+  .canopy-hero { margin-top: .8125rem; }
+  .canopy-hero-inner { --portrait-height: calc(100svh - 5.8125rem); }
+}
+@media (min-width: 720px), (orientation: landscape) {
+  .canopy-hero::before {
+    content: '';
+    position: absolute;
+    inset: -1rem;
+    background: linear-gradient(100deg, rgba(8,20,15,.84), rgba(8,20,15,.66)), url('/image/canopy-owners.jpg') center top / max(100%, 175rem) auto no-repeat;
+    filter: blur(9px);
+  }
+  .canopy-hero-inner {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    justify-items: center;
+    max-width: 91rem;
+    height: min(56rem, 92vw, var(--portrait-height));
+    padding: clamp(.375rem, 1svh, .875rem) clamp(.75rem, 2vw, 2rem);
+  }
+  .canopy-hero-portrait {
+    grid-area: 1 / 2;
+    margin-inline: 0;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1;
+    max-width: 100%;
+    max-height: 100%;
+    object-position: 30% 54%;
+    box-shadow: 0 12px 44px rgba(0,0,0,.38);
+  }
+  .canopy-hero-wordmark {
+    grid-area: 1 / 1;
+    position: static;
+    width: min(37vw, 32rem, 100%);
+  }
+}
+
 body::before {
   content: '';
   position: fixed;
@@ -1035,169 +1106,113 @@ body::before {
     linear-gradient(to bottom, rgba(197, 160, 89, 0.04) 1px, transparent 1px);
 }
 
-/* Interactive public adventure gallery */
+/* Park photo gallery */
 .adventure-gallery {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(3.5rem, 7vw, 6rem) max(1rem, calc((100vw - 88rem) / 2));
-  color: #f5f7f8;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(43, 104, 111, .16), transparent 28rem),
-    radial-gradient(circle at 90% 70%, rgba(126, 45, 50, .1), transparent 30rem),
-    #080d12;
-  border-block: 1px solid rgba(255,255,255,.06);
+  scroll-margin-top: 6rem;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 3vw, 2rem);
+  color: #f4f3ee;
+  background: #0a1015;
 }
-.adventure-gallery-header {
+.adventure-gallery-inner { max-width: 80rem; margin-inline: auto; }
+.adventure-gallery-heading {
   display: flex;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1rem;
   margin-bottom: 1.5rem;
 }
-.adventure-gallery-header > div:first-child { max-width: 50rem; }
-.adventure-gallery-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  color: #8fb8bd;
-  font-size: .68rem;
-  font-weight: 800;
-  letter-spacing: .15em;
-  text-transform: uppercase;
+.adventure-gallery-heading h2 {
+  font-size: clamp(1.75rem, 3.3vw, 2.75rem);
+  font-weight: 750;
+  line-height: 1.15;
 }
-.adventure-gallery-header h2 {
-  margin-top: .7rem;
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 5vw, 4.2rem);
-  font-weight: 850;
-  line-height: .98;
-  letter-spacing: -.04em;
-}
-.adventure-gallery-header p { max-width: 43rem; margin-top: 1rem; color: #9eacb3; font-size: clamp(.83rem, 1.5vw, 1rem); line-height: 1.7; }
-.adventure-gallery-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .65rem; }
-.adventure-gallery-actions button,
-.adventure-gallery-actions a {
-  min-height: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  padding: .7rem 1rem;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: .75rem;
-  color: #d5dfe2;
-  background: #121a21;
-  font-size: .72rem;
-  font-weight: 800;
-}
-.adventure-gallery-actions a { color: #fff; border-color: #8e3339; background: #8e3339; }
-.adventure-gallery-actions button:hover { border-color: #45626a; background: #18242b; }
-.adventure-gallery-actions a:hover { border-color: #a54147; background: #a54147; }
 .adventure-gallery-filters {
   display: flex;
+  flex-wrap: wrap;
   gap: .45rem;
-  margin-bottom: 1rem;
-  padding-bottom: .25rem;
-  overflow-x: auto;
-  scrollbar-width: none;
+  margin-bottom: 1.25rem;
 }
-.adventure-gallery-filters::-webkit-scrollbar { display: none; }
 .adventure-gallery-filters button {
-  flex: 0 0 auto;
-  padding: .55rem .8rem;
-  border: 1px solid rgba(255,255,255,.09);
+  min-height: 2.75rem;
+  padding: .5rem .95rem;
+  border: 1px solid #354146;
   border-radius: 999px;
-  color: #89989f;
-  background: rgba(17,25,32,.72);
-  font-size: .68rem;
-  font-weight: 750;
+  color: #cfdbdc;
+  background: #10191e;
+  font-size: .875rem;
+  cursor: pointer;
 }
-.adventure-gallery-filters button:hover { color: #e8eef0; border-color: #38515a; }
-.adventure-gallery-filters button.is-active { color: #e7f2f3; border-color: #3c6069; background: #1b363e; }
-.adventure-photo-board {
-  position: relative;
-  height: clamp(38rem, 61vw, 47rem);
-  min-height: 38rem;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 1.5rem;
-  background-color: #0b1117;
-  background-image:
-    linear-gradient(180deg, rgba(5,9,12,.28), rgba(5,9,12,.48)),
-    url('/image/pirate-gallery-board.png');
-  background-position: center, center;
-  background-repeat: no-repeat, no-repeat;
-  background-size: cover, cover;
-  box-shadow: inset 0 0 80px rgba(0,0,0,.3), 0 24px 70px rgba(0,0,0,.2);
-  isolation: isolate;
-}
-.adventure-board-note {
-  position: absolute;
-  right: .8rem;
-  bottom: .8rem;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .5rem .7rem;
-  border: 1px solid rgba(255,255,255,.09);
-  border-radius: .6rem;
-  color: #718087;
-  background: rgba(7,12,16,.75);
-  font-size: .62rem;
-  pointer-events: none;
-  backdrop-filter: blur(8px);
-}
-.adventure-photo-card {
-  position: absolute;
-  width: 270px;
-  height: 215px;
-  padding: .42rem;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 1rem;
-  color: #fff;
-  background: #151e25;
-  box-shadow: 0 18px 42px rgba(0,0,0,.38), 0 3px 10px rgba(0,0,0,.24);
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-  transition: box-shadow .18s, border-color .18s;
-  will-change: left, top, transform;
-}
-.adventure-photo-card:active { cursor: grabbing; border-color: rgba(137,190,196,.75); box-shadow: 0 24px 55px rgba(0,0,0,.52); }
-.adventure-photo-card:hover { border-color: rgba(137,190,196,.55); }
-.adventure-photo-image { position: relative; height: 155px; overflow: hidden; border-radius: .7rem; pointer-events: none; }
-.adventure-photo-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.42), transparent 55%); }
-.adventure-video-mark,
-.adventure-expand-mark {
-  position: absolute;
+.adventure-gallery-filters button:hover { border-color: #8e815c; }
+.adventure-gallery-filters button[aria-pressed="true"] { border-color: #c7ab6e; color: #f3dcaa; background: #342d1f; }
+.adventure-photo-grid {
   display: grid;
-  place-items: center;
-  border: 1px solid rgba(255,255,255,.2);
-  color: #fff;
-  background: rgba(5,10,14,.65);
-  backdrop-filter: blur(8px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(.85rem, 1.6vw, 1.35rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.adventure-video-mark { inset: 50% auto auto 50%; width: 2.5rem; height: 2.5rem; border-radius: 999px; transform: translate(-50%,-50%); }
-.adventure-expand-mark { top: .55rem; right: .55rem; width: 1.8rem; height: 1.8rem; border-radius: .5rem; }
-.adventure-photo-caption { display: flex; flex-direction: column; justify-content: center; height: 51px; padding: .15rem .4rem 0; pointer-events: none; }
-.adventure-photo-caption span { color: #7faab0; font-size: .56rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
-.adventure-photo-caption strong { overflow: hidden; margin-top: .12rem; font-size: .72rem; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
-.adventure-gallery-empty { position: absolute; inset: 0; display: grid; place-items: center; color: #78878e; font-size: .8rem; }
-.adventure-load-more { display: flex; justify-content: center; margin-top: 1rem; }
-.adventure-load-more button { display: inline-flex; align-items: center; gap: .7rem; padding: .7rem 1rem; border: 1px solid #344952; border-radius: .7rem; color: #c8d4d7; background: #121b22; font-size: .72rem; font-weight: 800; }
-.adventure-load-more span { color: #71838a; font-size: .62rem; }
+.adventure-photo-grid li { min-width: 0; }
+.adventure-photo-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #334044;
+  border-radius: .65rem;
+  color: inherit;
+  background: #131c21;
+  text-align: start;
+  cursor: zoom-in;
+}
+.adventure-photo-card:hover { border-color: #8e815c; }
+.adventure-photo-card:focus-visible,
+.adventure-gallery-filters button:focus-visible,
+.adventure-lightbox button:focus-visible { outline: 3px solid #e5c681; outline-offset: 2px; }
+.adventure-photo-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #080d0f;
+}
+.adventure-photo-caption {
+  display: grid;
+  gap: .25rem;
+  padding: .85rem 1rem 1rem;
+}
+.adventure-photo-caption > span { color: #dabc83; font-size: .75rem; }
+.adventure-photo-caption strong { font-size: .95rem; font-weight: 600; line-height: 1.45; }
+.adventure-video-mark {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(7,12,16,.85);
+}
 .adventure-lightbox {
   position: fixed;
   inset: 4rem 0 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: #f4f3ee;
   z-index: 45;
-  display: grid;
   place-items: center;
   padding: 1rem 4.5rem;
   background: rgba(3,7,10,.94);
   backdrop-filter: blur(16px);
 }
+.adventure-lightbox[open] { display: grid; }
 .adventure-lightbox-panel { width: min(100%, 82rem); height: min(82vh, 52rem); display: grid; grid-template-rows: minmax(0,1fr) auto; overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 1.2rem; background: #0d141a; box-shadow: 0 30px 100px rgba(0,0,0,.55); }
 .adventure-lightbox-media { position: relative; min-height: 0; background: #05080b; }
 .adventure-lightbox-info { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; border-top: 1px solid rgba(255,255,255,.09); }
@@ -1214,34 +1229,7 @@ body::before {
 .adventure-lightbox-close:hover,
 .adventure-lightbox-arrow:hover { background: #263640; }
 
-@media (max-width: 900px) {
-  .adventure-gallery-header { align-items: flex-start; flex-direction: column; }
-  .adventure-gallery-actions { justify-content: flex-start; }
-  .adventure-photo-card { width: 230px; }
-}
-
 @media (max-width: 640px) {
-  .adventure-gallery { padding: 3.5rem .75rem 4.5rem; }
-  .adventure-gallery-header { gap: 1.25rem; padding-inline: .25rem; }
-  .adventure-gallery-header h2 { font-size: 2.35rem; }
-  .adventure-gallery-actions { display: grid; width: 100%; grid-template-columns: 1fr 1fr; }
-  .adventure-gallery-actions button,
-  .adventure-gallery-actions a { padding-inline: .6rem; font-size: .64rem; }
-  .adventure-photo-board {
-    height: var(--gallery-mobile-height, 84rem);
-    min-height: 84rem;
-    border-radius: 1.1rem;
-    background-color: #0b1117;
-    background-image:
-      linear-gradient(180deg, rgba(5,9,12,.18) 0, rgba(5,9,12,.48) 34rem, #0b1117 58rem),
-      url('/image/pirate-gallery-board.png');
-    background-position: top center, top center;
-    background-repeat: no-repeat, no-repeat;
-    background-size: 100% 62rem, 100% auto;
-  }
-  .adventure-photo-card { width: min(320px, calc(100% - 24px)); height: 270px; }
-  .adventure-photo-image { height: 209px; }
-  .adventure-board-note { right: .55rem; bottom: .55rem; }
   .adventure-lightbox { inset: 4rem 0 3.8rem; padding: .5rem; grid-template-rows: minmax(0, 1fr) auto; }
   .adventure-lightbox-panel { grid-row: 1 / 3; grid-template-rows: subgrid; height: 100%; border-radius: .85rem; }
   .adventure-lightbox-info { align-items: stretch; flex-direction: column; padding: .8rem; }
@@ -1305,25 +1293,16 @@ body::before {
 .pirate-packages .pirate-package-card:hover { transform: translateY(-5px) rotate(-.15deg); border-color: rgba(103,57,30,.6); box-shadow: 0 20px 36px rgba(67,43,21,.2), inset 0 0 35px rgba(91,56,25,.08); }
 .pirate-package-media {
   position: relative;
-  height: 8.5rem;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 11.5rem;
+  max-height: 16rem;
   margin-top: 1.5rem;
   overflow: hidden;
   border: 1px solid rgba(91,59,30,.22);
   border-radius: .5rem;
-  background: #d4bd91;
+  background: #29251d;
 }
-.pirate-package-media img {
-  filter: none;
-  opacity: 1;
-  transition: transform .45s ease;
-}
-.pirate-package-card:hover .pirate-package-media:not(.is-emblem):not(.is-contained) img { transform: scale(1.025); }
-.pirate-package-media.is-emblem {
-  background:
-    radial-gradient(circle at center, rgba(255,248,224,.82), transparent 53%),
-    linear-gradient(135deg, #d8c296, #eadab6);
-}
-.pirate-package-media.is-emblem img { padding: 1rem; }
 .pirate-package-icon { display: grid; width: 3rem; height: 3rem; place-items: center; border: 1px solid rgba(104,61,29,.35); border-radius: 50%; color: #74401f; background: rgba(118,70,32,.08); }
 .pirate-package-price span { color: #735f48; }
 .pirate-package-price strong { color: #2c2117; }

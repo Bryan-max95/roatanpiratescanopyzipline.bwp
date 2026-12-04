@@ -35,7 +35,6 @@ type TourPackage = {
   price: number;
   image: string;
   imageAlt: LocalizedText;
-  imageMode?: 'cover' | 'contain' | 'emblem';
   fixedPrice?: boolean;
   name: LocalizedText;
   summary: LocalizedText;
@@ -218,8 +217,8 @@ const packages: TourPackage[] = [
   {
     icon: Anchor,
     price: 45,
-    image: '/image/WhatsApp Image 2026-09-21 at 8.25.04 PM.jpeg',
-    imageAlt: text('Caribbean water and reef near Roatan', 'Agua del Caribe y arrecife cerca de Roatán'),
+    image: '/image/private-island-beach-break.jpg',
+    imageAlt: text('A girl in a straw hat on a wooden swing over the water', 'Niña con sombrero de paja en un columpio de madera sobre el agua'),
     name: text('Pirates Private Island Beach Break', 'Día de Playa Pirates en Isla Privada'),
     summary: text(
       'Escape to a secure private island with white sand, crystal-clear water, beach chairs, restrooms and an on-site restaurant.',
@@ -315,7 +314,6 @@ const packages: TourPackage[] = [
     price: 65,
     fixedPrice: true,
     image: '/image/caballofoto.jpeg',
-    imageMode: 'contain',
     imageAlt: text('Visitor embracing a horse', 'Visitante abrazando a un caballo'),
     name: text('Horseback Riding', 'Paseo a Caballo por la Playa'),
     summary: text(
@@ -437,13 +435,13 @@ export function OfficialPackages({ lang, siteConfig }: { lang: Language; siteCon
                     {lang === 'en' ? 'Reserve this adventure' : 'Reservar esta aventura'}<ArrowUpRight className="h-4 w-4" />
                   </Link>
 
-                  <div className={`pirate-package-media ${item.imageMode === 'emblem' ? 'is-emblem' : item.imageMode === 'contain' ? 'is-contained' : ''}`}>
+                  <div className="pirate-package-media">
                     <Image
                       src={item.image}
                       alt={pick(item.imageAlt, lang)}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 28vw"
-                      className={item.imageMode === 'contain' || item.imageMode === 'emblem' ? 'object-contain' : 'object-cover'}
+                      className="object-contain object-center"
                     />
                   </div>
                 </div>

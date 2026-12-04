@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { homePhoto } from './photos';
+import { ownersPhoto } from './photos';
 
 const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL;
 export const siteUrl = configuredUrl && /^https?:\/\//.test(configuredUrl) && !configuredUrl.includes('MY_APP_URL')
@@ -7,7 +7,7 @@ export const siteUrl = configuredUrl && /^https?:\/\//.test(configuredUrl) && !c
   : 'https://roatanpiratescanopyzipline.com';
 
 export const brandName = 'Roatan Pirates of the Caribbean Extreme Canopy Zipline';
-export const defaultImage = homePhoto;
+export const defaultImage = ownersPhoto.src;
 
 type SeoInput = { title: string; description: string; path: string; keywords?: string[] };
 
@@ -21,7 +21,7 @@ export function createMetadata({ title, description, path, keywords = [] }: SeoI
     openGraph: {
       type: 'website', locale: 'en_US', alternateLocale: ['es_HN'], url: canonical,
       siteName: brandName, title, description,
-      images: [{ url: defaultImage, width: 2400, height: 1504, alt: 'Group in pirate costumes beneath the welcome sign at the Roatan canopy' }]
+      images: [{ url: defaultImage, width: ownersPhoto.width, height: ownersPhoto.height, alt: ownersPhoto.alt.en }]
     },
     twitter: { card: 'summary_large_image', title, description, images: [defaultImage] },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } }
