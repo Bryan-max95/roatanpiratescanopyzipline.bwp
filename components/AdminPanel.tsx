@@ -1259,6 +1259,7 @@ export function AdminPanel({
                         <option value="paisajes">Paisajes</option>
                         <option value="animales">{lang === 'es' ? 'Animales' : 'Wildlife'}</option>
                         <option value="guias">Guías</option>
+                        <option value="equipo">Equipo</option>
                         <option value="instalaciones">Instalaciones</option>
                         <option value="videos">Videos</option>
                       </select>

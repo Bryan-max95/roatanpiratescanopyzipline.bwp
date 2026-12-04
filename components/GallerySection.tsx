@@ -24,6 +24,7 @@ export function GallerySection({ lang, gallery }: GallerySectionProps) {
     paisajes: labels.landscapes,
     animales: labels.animals,
     guias: labels.guides,
+    equipo: labels.crew,
     instalaciones: labels.facilities,
     videos: labels.videos,
   };

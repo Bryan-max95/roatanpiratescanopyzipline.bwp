@@ -5,10 +5,10 @@ type PhotoEntry = [stem: string, category: GalleryItem['category'], es: string, 
 
 const lightroomEntries: PhotoEntry[] = [
   ['DSC_0140', 'tirolesas', 'Con los brazos abiertos sobre la selva', 'Arms spread wide above the rainforest'],
-  ['home', 'visitantes', 'La tripulación y los visitantes bajo el letrero de bienvenida', 'The crew and visitors under the welcome sign'],
+  ['home', 'equipo', 'El equipo bajo el letrero de bienvenida', 'The crew under the welcome sign'],
   ['DSC_0098', 'paisajes', 'El Caribe asoma entre las copas de los árboles', 'A glimpse of the Caribbean beyond the treetops'],
   ['DSC_0152', 'plataformas', 'Una parada en la plataforma del gran árbol', 'A stop on the platform beside the broad tree trunk'],
-  ['DSC_0004', 'instalaciones', 'El grupo a bordo del transporte del parque', 'The group aboard the park shuttle'],
+  ['DSC_0004', 'visitantes', 'Un grupo de turistas acompañado por sus guías', 'A group of tourists accompanied by their guides'],
   ['DSC_0063', 'visitantes', 'Dos visitantes posan con sus cascos junto a la plataforma', 'Two visitors in helmets pose beside the platform'],
   ['DSC_0077', 'guias', 'Un guía de rojo en la escalera del circuito', 'A guide in red on the course steps'],
   ['DSC_0125', 'tirolesas', 'Un giro de cabeza en la tirolesa', 'An upside-down ride on the zipline'],
@@ -51,14 +51,14 @@ const lightroomEntries: PhotoEntry[] = [
   ['DSC_0190', 'visitantes', 'El grupo posa junto al letrero entre las palmeras', 'The group poses by the sign among the palms'],
   ['DSC_0192', 'guias', 'Retrato de la tripulación bajo el arco de bienvenida', 'Crew portrait beneath the welcome arch'],
   ['DSC_0194', 'visitantes', 'Un retrato al pie del arco de Pirates of the Caribbean', 'A portrait beneath the Pirates of the Caribbean arch'],
-  ['DSC_0198', 'visitantes', 'Una visitante posa en el sendero de entrada', 'A visitor poses on the entrance path'],
+  ['DSC_0198', 'equipo', 'Miss Valjean, dueña de Pirates of the Caribbean Canopy', 'Miss Valjean, owner of Pirates of the Caribbean Canopy'],
   ['DSC_0213', 'guias', 'El equipo de rojo en el pabellón pirata', 'The crew in red inside the pirate pavilion'],
   ['DSC_0215', 'guias', 'Retrato del equipo bajo las velas naranjas del pabellón', 'Crew portrait under the orange sails in the pavilion'],
   ['DSC_0217', 'guias', 'La tripulación posa junto al mástil del pabellón', 'The crew poses beside the pavilion mast'],
-  ['DSC_0220', 'visitantes', 'Visitantes y piratas posan con su bandera', 'Visitors and pirates pose with their flag'],
-  ['DSC_0222', 'visitantes', 'Foto de grupo bajo los adornos del pabellón', 'Group photo beneath the pavilion decorations'],
+  ['DSC_0220', 'guias', 'Nuestros guías piratas posan con su bandera', 'Our pirate guides pose with their flag'],
+  ['DSC_0222', 'equipo', 'Foto del equipo en el pabellón', 'A group photo of our crew in the pavilion'],
   ['DSC_0223', 'visitantes', 'Un recuerdo con la tripulación en el pabellón', 'A group portrait with the crew inside the pavilion'],
-  ['DSC_0230', 'visitantes', 'Tres visitantes posan bajo la bandera pirata', 'Three visitors pose beneath the pirate flag'],
+  ['DSC_0230', 'equipo', 'Tres miembros del equipo posan bajo la bandera pirata', 'Three staff members pose beneath the pirate flag'],
   ['DSC_0231', 'visitantes', 'Un retrato de tres visitantes en el pabellón', 'A portrait of three visitors inside the pavilion'],
 ];
 
@@ -104,13 +104,13 @@ export const wildlifeGallery: GalleryItem[] = [
 ];
 
 const visitorEntries: PhotoEntry[] = [
-  ['sloth-visit', 'animales', 'Una niña con sombrero pirata junto a un perezoso', 'A girl in a pirate hat beside a sloth'],
+  ['sloth-visit', 'animales', 'Nuestra pequeña pirata nos muestra un perezoso', 'Our little pirate shows us a sloth'],
   ['guinea-pig-enclosure', 'animales', 'Un visitante junto a un grupo de cobayas', 'A visitor beside a group of guinea pigs'],
   ['zipline-visitors', 'visitantes', 'Dos visitantes con cascos y arneses frente al paisaje de Roatán', 'Two visitors in helmets and harnesses with a view of Roatan'],
-  ['guinea-pig-visit', 'animales', 'Una niña con sombrero pirata sostiene una cobaya', 'A girl in a pirate hat holds a guinea pig'],
-  ['capuchin-visit', 'animales', 'Una visitante con sombrero pirata observa a dos monos capuchinos', 'A visitor in a pirate hat looks at two capuchin monkeys'],
-  ['scarlet-macaw-visit', 'animales', 'Una niña alimenta a una guacamaya roja', 'A girl feeds a scarlet macaw'],
-  ['cruise-port-welcome', 'guias', 'Bienvenida de Pirates junto al crucero en el puerto', 'A Pirates welcome beside a cruise ship at the port'],
+  ['guinea-pig-visit', 'animales', 'Nuestra pequeña pirata sostiene una cobaya', 'Our little pirate holds a guinea pig'],
+  ['capuchin-visit', 'animales', 'Nuestra pequeña pirata nos muestra dos monos capuchinos', 'Our little pirate shows us two capuchin monkeys'],
+  ['scarlet-macaw-visit', 'animales', 'Nuestra pequeña pirata alimenta a una guacamaya roja', 'Our little pirate feeds a scarlet macaw'],
+  ['cruise-port-welcome', 'equipo', 'Nuestro conductor pirata recibe a los pasajeros del crucero en el puerto', 'Our pirate driver welcomes cruise passengers at the port'],
 ];
 
 export const visitorGallery = visitorEntries.map<GalleryItem>(([stem, category, es, en]) => ({

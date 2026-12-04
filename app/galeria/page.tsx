@@ -43,13 +43,13 @@ export default function GaleriaPage() {
             </h2>
             <p className="mt-5 max-w-lg text-base leading-7 text-gray-300">
               {lang === 'es'
-                ? 'Los dueños de Pirates Canopy & Zipline querían compartir una vista distinta de Roatán, desde las copas de sus árboles. El recorrido empieza bajo el letrero de bienvenida donde posan en esta foto.'
-                : 'The owners of Pirates Canopy & Zipline wanted to share a different view of Roatan from the treetops. The tour begins beneath the welcome sign where they stand in this photograph.'}
+                ? 'En 2006, después de trabajar muchos años en la industria pesquera, decidimos embarcarnos en una nueva aventura.'
+                : 'In 2006, we decided to embark on a new adventure after working in the fishing industry for many years.'}
             </p>
             <p className="mt-3 max-w-lg text-base leading-7 text-gray-300">
               {lang === 'es'
-                ? 'Hoy, guías de la isla acompañan a los visitantes de plataforma en plataforma. Desde lo alto del bosque se alcanza a ver el Caribe.'
-                : 'Today, island guides accompany visitors from platform to platform. From high in the forest, the trees open up to a view of the Caribbean.'}
+                ? 'Con el auge del turismo, decidimos construir una tirolesa para poder estar juntos en casa y levantar un negocio familiar. Así abrimos Pirates of the Caribbean Canopy en septiembre de 2006.'
+                : 'With the rise of tourism, we decided to build a zipline so we could be home together and build a family business. We opened Pirates of the Caribbean Canopy in September 2006.'}
             </p>
             <a href="#galeria" className="mt-6 inline-block font-semibold text-[#e8c56c] underline decoration-[#c5a059]/60 underline-offset-4">
               {lang === 'es' ? 'Ver las fotos del parque' : 'View the park photos'}

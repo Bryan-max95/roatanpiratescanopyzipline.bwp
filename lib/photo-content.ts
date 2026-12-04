@@ -5,6 +5,22 @@ import type { GalleryItem, TourPackage } from './types';
 // A saved revision belongs to one collection so editing tours cannot mark the gallery as updated.
 export const photoRevisionPrefix = 'lightroom_photos_v1_';
 export const galleryPhotoRevision = 'gallery_photos_v2';
+export const galleryCaptionRevision = 'gallery_captions_v3';
+
+const updatedCaptionIds = new Set([
+  'lightroom-home', 'lightroom-DSC_0004', 'lightroom-DSC_0198', 'lightroom-DSC_0220',
+  'lightroom-DSC_0222', 'lightroom-DSC_0230', 'gallery-sloth-visit', 'gallery-guinea-pig-visit',
+  'gallery-capuchin-visit', 'gallery-scarlet-macaw-visit', 'gallery-cruise-port-welcome',
+]);
+const updatedCaptions = new Map(initialGallery.filter((item) => updatedCaptionIds.has(item.id)).map((item) => [item.id, item]));
+
+export function refreshSavedGalleryCaptions(saved: unknown) {
+  if (!Array.isArray(saved)) return saved;
+  return saved.map((item: GalleryItem) => {
+    const caption = updatedCaptions.get(item.id);
+    return caption ? { ...item, title: caption.title, category: caption.category } : item;
+  });
+}
 
 export function refreshSavedGallery(saved: unknown) {
   if (!Array.isArray(saved)) return saved;

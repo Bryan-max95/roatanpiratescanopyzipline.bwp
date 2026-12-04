@@ -115,7 +115,7 @@ export interface GalleryItem {
     es: string;
     en: string;
   };
-  category: 'tirolesas' | 'plataformas' | 'visitantes' | 'paisajes' | 'instalaciones' | 'guias' | 'animales' | 'videos';
+  category: 'tirolesas' | 'plataformas' | 'visitantes' | 'paisajes' | 'instalaciones' | 'guias' | 'equipo' | 'animales' | 'videos';
   imageUrl: string;
   videoUrl?: string;
   isFeatured: boolean;
