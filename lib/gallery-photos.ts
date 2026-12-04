@@ -63,9 +63,17 @@ const lightroomEntries: PhotoEntry[] = [
 ];
 
 export const retiredGalleryIds = new Set([
-  'DSC_0090', 'DSC_0016', 'DSC_0005', 'DSC_0017', 'DSC_0021', 'DSC_0072', 'DSC_0076',
-  'DSC_0164', 'DSC_0184', 'DSC_0194', 'DSC_0217', 'DSC_0223', 'DSC_0231',
-].map((stem) => `lightroom-${stem}`));
+  'lightroom-DSC_0090', 'lightroom-DSC_0016', 'lightroom-DSC_0005', 'lightroom-DSC_0017',
+  'lightroom-DSC_0021', 'lightroom-DSC_0072', 'lightroom-DSC_0076', 'lightroom-DSC_0164',
+  'lightroom-DSC_0184', 'lightroom-DSC_0194', 'lightroom-DSC_0217', 'lightroom-DSC_0223', 'lightroom-DSC_0231',
+  'lightroom-DSC_0004', 'lightroom-DSC_0077', 'lightroom-DSC_0012', 'lightroom-DSC_0020',
+  'lightroom-DSC_0030', 'lightroom-DSC_0165', 'lightroom-DSC_0186', 'lightroom-DSC_0213', 'lightroom-DSC_0215',
+  'gallery-zipline-visitors', 'gallery-capuchin-visit', 'gallery-cruise-port-welcome',
+]);
+
+export function withoutRetiredGalleryPhotos(gallery: GalleryItem[]) {
+  return gallery.filter((item) => !retiredGalleryIds.has(item.id));
+}
 
 export const lightroomGallery: GalleryItem[] = lightroomEntries.map(([stem, category, es, en], index) => ({
   id: `lightroom-${stem}`,
@@ -122,7 +130,7 @@ export const visitorGallery = visitorEntries.map<GalleryItem>(([stem, category, 
   type: 'image',
 }));
 
-export const galleryPhotos: GalleryItem[] = [
+export const galleryPhotos = withoutRetiredGalleryPhotos([
   ...lightroomGallery.slice(0, 3),
   wildlifeGallery[0],
   ...lightroomGallery.slice(3, 6),
@@ -130,4 +138,5 @@ export const galleryPhotos: GalleryItem[] = [
   ...lightroomGallery.slice(6, 9),
   wildlifeGallery[2],
   ...lightroomGallery.slice(9),
-].filter((item) => !retiredGalleryIds.has(item.id)).concat(visitorGallery);
+  ...visitorGallery,
+]);

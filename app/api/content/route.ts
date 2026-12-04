@@ -3,6 +3,7 @@ import { audit, db } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { apiError } from '@/lib/api-response';
 import { initialSiteConfig, initialTours, initialPrices, initialGallery, initialFaqs } from '@/lib/data';
+import { withoutRetiredGalleryPhotos } from '@/lib/gallery-photos';
 import { galleryCaptionRevision, galleryPhotoRevision, photoRevisionPrefix, refreshSavedGallery, refreshSavedGalleryCaptions, refreshSavedPhotos } from '@/lib/photo-content';
 
 export const runtime = 'nodejs';
@@ -25,9 +26,11 @@ export async function GET() {
     );
     return NextResponse.json(Object.fromEntries(result.rows.map((row) => {
       if (row.key === 'gallery') {
-        if (row.captions_current) return [row.key, row.value];
-        const gallery = row.gallery_current ? row.value : row.photos_current ? refreshSavedGallery(row.value) : refreshSavedPhotos(row.key, row.value);
-        return [row.key, refreshSavedGalleryCaptions(gallery)];
+        const gallery = row.captions_current || row.gallery_current
+          ? row.value
+          : row.photos_current ? refreshSavedGallery(row.value) : refreshSavedPhotos(row.key, row.value);
+        const updated = row.captions_current ? gallery : refreshSavedGalleryCaptions(gallery);
+        return [row.key, Array.isArray(updated) ? withoutRetiredGalleryPhotos(updated) : updated];
       }
       return [row.key, row.photos_current ? row.value : refreshSavedPhotos(row.key, row.value)];
     })));
