@@ -37,6 +37,7 @@ function ReservarContent() {
       {/* Main 3-Step Interactive Booking Engine */}
       <div className="pb-16">
         <BookingSection
+          key={preSelectedTour}
           lang={lang}
           tours={tours}
           siteConfig={siteConfig}

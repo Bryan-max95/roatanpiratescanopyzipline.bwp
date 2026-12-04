@@ -8,6 +8,14 @@ import {
 } from 'lucide-react';
 import { Language, Reservation, TourPackage, SiteConfig } from '@/lib/types';
 import { translations } from '@/lib/translations';
+import { officialTourCatalog } from '@/lib/official-tours';
+
+const officialBookingTours = Object.entries(officialTourCatalog).map(([id, { name, price }]) => ({
+  id,
+  name,
+  priceAdult: price,
+  priceChild: price,
+}));
 
 interface BookingSectionProps {
   lang: Language;
@@ -34,7 +42,7 @@ export function BookingSection({
   const [timeSlot, setTimeSlot] = useState('09:30 AM');
   const [adults, setAdults] = useState<number>(2);
   const [children, setChildren] = useState<number>(0);
-  const [tourId, setTourId] = useState<string>(preSelectedTourId || (tours[0]?.id ?? 'canopy-extrem-classic'));
+  const [tourId, setTourId] = useState(preSelectedTourId);
   const [lodgingType, setLodgingType] = useState<'Crucero' | 'Hotel' | 'Airbnb' | 'Residente'>('Crucero');
   const [hotelOrAddress, setHotelOrAddress] = useState('');
   const [needsTransport, setNeedsTransport] = useState<boolean>(true);
@@ -62,13 +70,12 @@ export function BookingSection({
     '02:30 PM'
   ];
 
-  const selectedTourObj = tours.find((tour) => tour.id === tourId) || tours[0];
+  const linkedTour = tours.find((tour) => tour.id === preSelectedTourId);
+  const bookingTours = linkedTour ? [...officialBookingTours, linkedTour] : officialBookingTours;
+  const selectedTour = bookingTours.find((tour) => tour.id === tourId) ?? officialBookingTours[0];
 
   // Estimated calculation
-  const totalEstimatedAmount =
-    selectedTourObj
-      ? adults * selectedTourObj.priceAdult + children * selectedTourObj.priceChild
-      : 130;
+  const totalEstimatedAmount = adults * selectedTour.priceAdult + children * selectedTour.priceChild;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -90,8 +97,8 @@ export function BookingSection({
         timeSlot,
         adults,
         children,
-        tourId,
-        tourName: selectedTourObj ? selectedTourObj.name[lang] : 'Canopy Zipline',
+        tourId: selectedTour.id,
+        tourName: selectedTour.name[lang],
         totalAmount: totalEstimatedAmount,
         paidAmount: 0,
         lodgingType,
@@ -279,17 +286,18 @@ export function BookingSection({
 
               {/* Experience selection dropdown */}
               <div className="mt-4">
-                <label className="block text-xs font-bold text-[#44382c] uppercase mb-1">
+                <label htmlFor="booking-tour" className="block text-xs font-bold text-[#44382c] uppercase mb-1">
                   {t.booking.experience}
                 </label>
                 <select
-                  value={tourId}
+                  id="booking-tour"
+                  value={selectedTour.id}
                   onChange={(e) => setTourId(e.target.value)}
                   className="w-full bg-[#fdfaf5] border border-[#b89f72] rounded-xl px-4 py-2.5 text-sm text-[#1a140f] focus:ring-2 focus:ring-[#8c1d24] focus:outline-none font-medium"
                 >
-                  {tours.map((tItem) => (
+                  {bookingTours.map((tItem) => (
                     <option key={tItem.id} value={tItem.id}>
-                      {tItem.name[lang]} — ${tItem.priceAdult} USD ({tItem.stats.duration})
+                      {tItem.name[lang]} — ${tItem.priceAdult} USD
                     </option>
                   ))}
                 </select>

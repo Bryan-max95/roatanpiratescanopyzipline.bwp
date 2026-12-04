@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { Language, SiteConfig } from '@/lib/types';
 import { lightroomPhoto } from '@/lib/photos';
+import { officialTourCatalog } from '@/lib/official-tours';
 
 type LocalizedText = { en: string; es: string };
 
@@ -32,11 +33,10 @@ type PackageSection = {
 
 type TourPackage = {
   icon: typeof Trees;
-  price: number;
+  id: keyof typeof officialTourCatalog;
   image: string;
   imageAlt: LocalizedText;
   fixedPrice?: boolean;
-  name: LocalizedText;
   summary: LocalizedText;
   features: LocalizedText[];
   sections: PackageSection[];
@@ -50,10 +50,9 @@ const text = (en: string, es: string): LocalizedText => ({ en, es });
 const packages: TourPackage[] = [
   {
     icon: Trees,
-    price: 65,
+    id: 'pirates-zipline-tour',
     image: lightroomPhoto('DSC_0140'),
     imageAlt: text('Guest riding the zipline with arms outstretched', 'Visitante en la tirolesa con los brazos abiertos'),
-    name: text('Pirates Zipline Tour', 'Tour de Tirolesa Pirates'),
     summary: text(
       "One of Roatan's signature adventures: high-speed adrenaline, panoramic jungle views and professional guides who handle the technical details for you.",
       'Una de las aventuras emblemáticas de Roatán: adrenalina a gran velocidad, vistas panorámicas de la selva y guías profesionales que se encargan de los detalles técnicos.'
@@ -80,10 +79,9 @@ const packages: TourPackage[] = [
   },
   {
     icon: PawPrint,
-    price: 35,
+    id: 'pirates-animal-park-adventure',
     image: '/image/WhatsApp Image 2026-09-21 at 8.25.05 PM.jpeg',
     imageAlt: text('Sloth encounter at a Roatan animal park', 'Encuentro con un perezoso en un parque animal de Roatán'),
-    name: text('Pirates Animal Park Adventure', 'Aventura Pirates en Parque Animal'),
     summary: text(
       'Meet sloths, monkeys and exotic birds while choosing one or several nearby animal parks for your personalized day.',
       'Conoce perezosos, monos y aves exóticas, eligiendo uno o varios parques cercanos para personalizar tu día.'
@@ -117,10 +115,9 @@ const packages: TourPackage[] = [
   },
   {
     icon: Map,
-    price: 40,
+    id: 'pirates-private-island-tour',
     image: lightroomPhoto('DSC_0098'),
     imageAlt: text('View of the Roatan coast beyond the treetops', 'Vista de la costa de Roatán desde las copas de los árboles'),
-    name: text('Pirates Private Island Tour', 'Tour Privado Pirates por la Isla'),
     summary: text(
       'Explore Roatan with a personal local guide, an air-conditioned vehicle and an itinerary built around your group instead of a crowded tour bus.',
       'Explora Roatán con un guía local privado, vehículo con aire acondicionado y un itinerario diseñado para tu grupo, lejos de los autobuses llenos.'
@@ -155,10 +152,9 @@ const packages: TourPackage[] = [
   },
   {
     icon: Waves,
-    price: 65,
+    id: 'clear-boat-adventure',
     image: '/image/homeweb.jpeg',
     imageAlt: text('Guests aboard the clear boat adventure in Roatan', 'Visitantes a bordo de la aventura en bote transparente en Roatán'),
-    name: text('Clear Boat Adventure', 'Aventura en Bote Transparente'),
     summary: text(
       "Glide over French Cay's pristine reef and see marine life through the transparent hull without entering the water. Optional snorkeling is available.",
       'Navega sobre el arrecife de French Cay y observa la vida marina a través del casco transparente sin entrar al agua. Hay snorkel opcional.'
@@ -191,10 +187,9 @@ const packages: TourPackage[] = [
   },
   {
     icon: ShipWheel,
-    price: 75,
+    id: 'glass-bottom-boat',
     image: '/image/WhatsApp Image 2026-09-21 at 8.25.03 PM (2).jpeg',
     imageAlt: text('Boat experience above the Caribbean reef', 'Experiencia en bote sobre el arrecife del Caribe'),
-    name: text('Glass Bottom Boat', 'Bote con Fondo de Cristal'),
     summary: text(
       "See the world's second-largest barrier reef, colorful fish, coral and marine life from the comfort of a glass-bottom boat.",
       'Observa el segundo arrecife más grande del planeta, peces, coral y vida marina desde la comodidad de un bote con fondo de cristal.'
@@ -216,10 +211,9 @@ const packages: TourPackage[] = [
   },
   {
     icon: Anchor,
-    price: 45,
+    id: 'pirates-private-island-beach-break',
     image: '/image/private-island-beach-break.jpg',
     imageAlt: text('A girl in a straw hat on a wooden swing over the water', 'Niña con sombrero de paja en un columpio de madera sobre el agua'),
-    name: text('Pirates Private Island Beach Break', 'Día de Playa Pirates en Isla Privada'),
     summary: text(
       'Escape to a secure private island with white sand, crystal-clear water, beach chairs, restrooms and an on-site restaurant.',
       'Escápate a una isla privada y segura con arena blanca, agua cristalina, sillas de playa, baños y restaurante.'
@@ -244,10 +238,9 @@ const packages: TourPackage[] = [
   },
   {
     icon: Binoculars,
-    price: 50,
+    id: 'reef-snorkel-adventure',
     image: '/image/WhatsApp Image 2026-09-21 at 8.25.02 PM (1).jpeg',
     imageAlt: text('Snorkeler exploring the reef in Roatan', 'Persona explorando el arrecife de Roatán con snorkel'),
-    name: text('Reef Snorkel Adventure', 'Aventura de Snorkel en el Arrecife'),
     summary: text(
       "Take a guided boat trip to French Cay's pristine reef and explore its marine life with all snorkeling equipment included.",
       'Viaja en bote al arrecife de French Cay y explora su vida marina con guía y todo el equipo de snorkel incluido.'
@@ -275,11 +268,10 @@ const packages: TourPackage[] = [
   },
   {
     icon: ShipWheel,
-    price: 130,
+    id: 'captains-special-package',
     fixedPrice: true,
     image: lightroomPhoto('DSC_0152'),
     imageAlt: text('Guest and guide on a raised zipline platform', 'Visitante y guía en una plataforma elevada de tirolesa'),
-    name: text("Captain's Special Package", 'Paquete Especial del Capitán'),
     summary: text(
       'Enjoy a day full of extreme adventure: soar through the jungle on a zipline, visit the monkey and sloth sanctuary, then unwind on one of our beautiful private beaches.',
       'Disfruta un día lleno de aventura extrema: recorre la selva en tirolesa, visita el santuario de monos y perezosos y relájate en una de nuestras hermosas playas privadas.'
@@ -311,11 +303,10 @@ const packages: TourPackage[] = [
   },
   {
     icon: Waves,
-    price: 65,
+    id: 'horseback-riding',
     fixedPrice: true,
     image: '/image/caballofoto.jpeg',
     imageAlt: text('Visitor embracing a horse', 'Visitante abrazando a un caballo'),
-    name: text('Horseback Riding', 'Paseo a Caballo por la Playa'),
     summary: text(
       'Discover the beauty of Roatan on horseback along the beach. Enjoy the sea breeze, turquoise Caribbean waters and coastal scenery for a memorable island experience.',
       'Descubre la belleza de Roatán en un paseo a caballo por la playa. Disfruta la brisa del mar, las aguas turquesas del Caribe y el paisaje costero en una experiencia inolvidable en la isla.'
@@ -382,18 +373,19 @@ export function OfficialPackages({ lang, siteConfig }: { lang: Language; siteCon
         <div className="relative grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {packages.map((item, index) => {
             const Icon = item.icon;
+            const { name, price } = officialTourCatalog[item.id];
             return (
-              <article key={item.name.en} className={`package-card pirate-package-card group ${index === 0 ? 'lg:col-span-2 lg:grid lg:grid-cols-[.75fr_1fr] lg:items-start' : ''}`}>
+              <article key={item.id} className={`package-card pirate-package-card group ${index === 0 ? 'lg:col-span-2 lg:grid lg:grid-cols-[.75fr_1fr] lg:items-start' : ''}`}>
                 <div className="p-7">
                   <div className="mb-7 flex items-start justify-between gap-5">
                     <span className="pirate-package-icon"><Icon className="h-6 w-6" /></span>
                     <div className="pirate-package-price text-right">
                       <span className="block text-[10px] font-bold uppercase tracking-[.2em]">{item.fixedPrice ? (lang === 'en' ? 'Package total' : 'Total del paquete') : (lang === 'en' ? 'Adventure from' : 'Aventura desde')}</span>
-                      <strong className="font-heading text-3xl">${item.price}</strong>
+                      <strong className="font-heading text-3xl">${price}</strong>
                       <span className="ml-1 text-xs">/ {lang === 'en' ? 'person' : 'persona'}</span>
                     </div>
                   </div>
-                  <h3 className="pirate-package-title font-heading text-2xl font-bold transition">{pick(item.name, lang)}</h3>
+                  <h3 className="pirate-package-title font-heading text-2xl font-bold transition">{pick(name, lang)}</h3>
                   <p className="mt-4 text-sm leading-6 text-[#62503d]">{pick(item.summary, lang)}</p>
                 </div>
 
@@ -431,7 +423,7 @@ export function OfficialPackages({ lang, siteConfig }: { lang: Language; siteCon
                     </div>
                   </details>
 
-                  <Link href="/reservar" className="pirate-package-link mt-7 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em]">
+                  <Link href={{ pathname: '/reservar', query: { tour: item.id } }} className="pirate-package-link mt-7 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em]">
                     {lang === 'en' ? 'Reserve this adventure' : 'Reservar esta aventura'}<ArrowUpRight className="h-4 w-4" />
                   </Link>
 
