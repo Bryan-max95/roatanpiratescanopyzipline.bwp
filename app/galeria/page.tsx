@@ -44,12 +44,18 @@ export default function GaleriaPage() {
             <p className="mt-5 max-w-lg text-base leading-7 text-gray-300">
               {lang === 'es'
                 ? 'En 2006, después de trabajar muchos años en la industria pesquera, decidimos embarcarnos en una nueva aventura.'
-                : 'In 2006, we decided to embark on a new adventure after working in the fishing industry for many years.'}
+                : 'In the Year 2006, we decided to embark on a new adventure after working in the fishing industry for many years.'}
             </p>
             <p className="mt-3 max-w-lg text-base leading-7 text-gray-300">
               {lang === 'es'
                 ? 'Con el auge del turismo, decidimos construir una tirolesa para poder estar juntos en casa y levantar un negocio familiar. Así abrimos Pirates of the Caribbean Canopy en septiembre de 2006.'
-                : 'With the rise of tourism, we decided to build a zipline so we could be home together and build a family business. We opened Pirates of the Caribbean Canopy in September 2006.'}
+                : (
+                  <>
+                    With the rise of turism, we decided to build a zipline so that we could be home together and building a family business.
+                    <br />
+                    Therefore, we opened Pirates of the Caribbean Canopy in September of 2006.
+                  </>
+                )}
             </p>
             <a href="#galeria" className="mt-6 inline-block font-semibold text-[#e8c56c] underline decoration-[#c5a059]/60 underline-offset-4">
               {lang === 'es' ? 'Ver las fotos del parque' : 'View the park photos'}
